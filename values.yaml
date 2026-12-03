@@ -163,5 +163,18 @@ readinessProbe: {}
   # initialDelaySeconds: 5
   # periodSeconds: 5
 
+# Container lifecycle hooks. Empty = not rendered (Kubernetes default).
+# For zero-downtime rollouts behind Kong, keep the pod serving while Kong
+# drops its IP before the app receives SIGTERM:
+lifecycle: {}
+  # preStop:
+  #   sleep:
+  #     seconds: 15
+
+# Pod termination grace period in seconds. Unset = Kubernetes default (30).
+# Must cover the preStop sleep plus the app's own shutdown time.
+terminationGracePeriodSeconds:
+  # 45
+
 persistence:
   enabled: false
